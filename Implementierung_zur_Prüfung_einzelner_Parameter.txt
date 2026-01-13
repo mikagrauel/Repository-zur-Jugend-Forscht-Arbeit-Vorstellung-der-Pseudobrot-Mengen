@@ -1,0 +1,22 @@
+z0 = 1.01j
+max_iter = 100000
+escape_radius = 2.0
+
+def is_bounded_for_c(c):
+    z = z0
+    for n in range(max_iter):
+        if abs(z) > escape_radius:
+            return False, n
+        z = z*z + c
+    return True, max_iter
+
+
+c = 0 + 0.5j   # beliebiger Parameter
+
+
+bounded, steps = is_bounded_for_c(c)
+
+if bounded:
+    print(f"c = {c} bleibt bis {steps} Iterationen beschränkt.")
+else:
+    print(f"c = {c} escaped nach {steps} Iterationen.")

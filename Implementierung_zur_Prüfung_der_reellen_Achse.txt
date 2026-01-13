@@ -1,0 +1,28 @@
+import numpy as np
+
+z0 = 1.01j
+max_iter = 1000000
+escape_radius = 2.0
+
+
+c_values = np.linspace(-6.0, 6.0, 20001)
+
+def bounded_for_real_c(c):
+    z = z0*z0 + c   
+    for _ in range(max_iter):
+        if abs(z) > escape_radius:
+            return False
+        z = z*z + c
+    return True
+
+bounded_points = []
+
+for c in c_values:
+    if bounded_for_real_c(c):
+        bounded_points.append(c)
+
+if len(bounded_points) == 0:
+    print("Parameter gefunden")
+else:
+    print("kein Parameter gefunden")
+
